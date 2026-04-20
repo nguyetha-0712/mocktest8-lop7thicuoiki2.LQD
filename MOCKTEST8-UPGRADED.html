@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Test 8 - Grade 7</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Segoe+UI:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Roboto', 'Segoe UI', sans-serif; font-weight: 300; }
+    
+    /* Color Palette */
+    :root {
+      --soft-pink: #FFB6C1;
+      --sky-blue: #87CEFA;
+      --pure-white: #FFFFFF;
+      --dark-bg: #f8fafc;
+    }
+
+    .app-wrap { height: 100%; width: 100%; overflow-y: auto; overflow-x: hidden; background: var(--dark-bg); }
+    
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shakeWrong { 
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    @keyframes pulseCorrect {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes fireworks {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+    }
+    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 1000px; } }
+
+    .fade-in { animation: fadeIn 0.4s ease; }
+    .slide-in-up { animation: slideInUp 0.5s ease; }
+    .shake-wrong { animation: shakeWrong 0.4s ease; }
+    .pulse-correct { animation: pulseCorrect 0.6s ease; }
+    .bounce-anim { animation: bounce 0.6s ease infinite; }
+    .explain-box { animation: slideDown 0.3s ease; }
+
+    /* Buttons & Cards */
+    .section-card {
+      transition: all 0.25s ease;
+      background: var(--pure-white);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .section-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+
+    .opt-btn {
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      background: var(--pure-white);
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .opt-btn:hover:not(.answered) { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,.1); }
+    .opt-btn.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .opt-btn.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+    .reading-passage {
+      background: linear-gradient(135deg, #fef3c7, #fefce8);
+      border-left: 5px solid #f59e0b;
+      padding: 20px 24px;
+      border-radius: 0 12px 12px 0;
+      line-height: 1.9;
+      font-size: 15px;
+      color: #374151;
+      margin-bottom: 24px;
+    }
+
+    .writing-input {
+      width: 100%;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.2s ease;
+      resize: vertical;
+      min-height: 100px;
+    }
+    .writing-input:focus { outline: none; border-color: var(--sky-blue); box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.2); }
+    .writing-input.correct { border-color: #22c55e; background: #dcfce7; }
+    .writing-input.incorrect { border-color: #ef4444; background: #fee2e2; }
+
+    /* Sticky Home Button */
+    .sticky-home {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--soft-pink);
+      border: 3px solid var(--pure-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(255, 182, 193, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .sticky-home:hover { transform: scale(1.12); box-shadow: 0 8px 32px rgba(255, 182, 193, 0.6); }
+
+    /* Progress Bar */
+    .progress-track { height: 2px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky-blue), var(--soft-pink)); transition: width 0.3s ease; }
+
+    .explanation-section {
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .explanation-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #0369a1;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .vocab-highlight { background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500; }
+    .grammar-highlight { background: #dbeafe; padding: 2px 6px; border-radius: 4px; font-weight: 500; }
+
+    .explanation-content {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #334155;
+    }
+
+    .section-header {
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 8px;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .word-box {
+      background: var(--pure-white);
+      border-left: 3px solid var(--sky-blue);
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* Menu Screen */
+    .menu-screen {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .section-btn {
+      background: var(--pure-white);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .section-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+
+    .section-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky-blue), #5eb3e6);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Roboto', sans-serif;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(135, 206, 250, 0.4); }
+
+    .btn-secondary {
+      background: var(--soft-pink);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 182, 193, 0.4); }
+
+    .question-screen {
+      background: var(--dark-bg);
+      min-height: 100vh;
+      padding: 24px;
+      padding-bottom: 100px;
+    }
+
+    .quiz-card {
+      background: var(--pure-white);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      margin-bottom: 16px;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap" id="app">
+    <!-- MENU SCREEN -->
+    <div id="screen-menu" class="menu-screen fade-in">
+      <div class="text-center mb-12">
+        <div class="inline-block px-4 py-2 mb-4 rounded-full text-xs font-bold tracking-widest" style="background: rgba(135, 206, 250, 0.15); color: #0369a1;">
+          ✨ ENGLISH GRADE 7
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold mb-3" style="color: #0f172a; letter-spacing: -0.02em;">MOCK TEST 8</h1>
+        <h2 class="text-3xl font-light mb-4" style="color: #0f172a;">LỚP 7</h2>
+        <p class="text-lg font-light" style="color: #64748b;">Chinh phục kiến thức Tiếng Anh lớp 7 thật dễ dàng! 🎓</p>
+      </div>
+
+      <div class="w-full max-w-2xl space-y-4 mb-8">
+        <div class="section-btn" onclick="showSection('A')">
+          <div class="section-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">A</div>
+          <div class="flex-1">
+            <div class="font-bold text-base" style="color: #0f172a;">PHONETICS</div>
+            <div class="text-sm font-light" style="color: #64748b;">Phát âm &amp; Trọng âm • 5 câu</div>
+          </div>
+          <div style="color: #cbd5e1;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+        </div>
+
+        <div class="section-btn" onclick="showSection('B')">
+          <div class="section-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">B</div>
+          <div class="flex-1">
+            <div class="font-bold text-base" style="color: #0f172a;">GRAMMAR &amp; VOCABULARY</div>
+            <div class="text-sm font-light" style="color: #64748b;">Ngữ pháp &amp; Từ vựng • 30 câu</div>
+          </div>
+          <div style="color: #cbd5e1;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+        </div>
+
+        <div class="section-btn" onclick="showSection('C')">
+          <div class="section-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">C</div>
+          <div class="flex-1">
+            <div class="font-bold text-base" style="color: #0f172a;">READING</div>
+            <div class="text-sm font-light" style="color: #64748b;">Đọc hiểu • 10 câu</div>
+          </div>
+          <div style="color: #cbd5e1;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+        </div>
+
+        <div class="section-btn" onclick="showSection('D')">
+          <div class="section-icon" style="background: linear-gradient(135deg, #eab308, #ca8a04);">D</div>
+          <div class="flex-1">
+            <div class="font-bold text-base" style="color: #0f172a;">WRITING</div>
+            <div class="text-sm font-light" style="color: #64748b;">Sắp xếp &amp; Viết lại câu • 5 câu</div>
+          </div>
+          <div style="color: #cbd5e1;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <p class="text-xs font-light" style="color: #94a3b8;">📋 Chọn đáp án → Xem giải thích chi tiết song ngữ → Nâng cao kỹ năng Tiếng Anh 🚀</p>
+      </div>
+    </div>
+
+    <!-- QUESTION SCREEN -->
+    <div id="screen-question" class="question-screen hidden fade-in">
+      <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="header-bar">
+          <button onclick="goMenu()" class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: var(--sky-blue); color: white;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          </button>
+          <div class="flex-1 ml-4">
+            <div id="q-section-label" class="text-xs font-bold tracking-widest" style="color: #0369a1;"></div>
+            <div id="q-progress" class="text-sm font-light" style="color: #64748b; margin-top: 4px;"></div>
+          </div>
+          <div class="score-pill">
+            <span>✅</span>
+            <span id="q-score">0/0</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-track mb-6">
+          <div id="q-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Reading Passage (if any) -->
+        <div id="q-passage" class="reading-passage hidden"></div>
+
+        <!-- Question -->
+        <div class="quiz-card">
+          <div id="q-number" class="text-xs font-bold tracking-widest mb-3" style="color: var(--sky-blue);"></div>
+          <div id="q-text" class="text-base font-light leading-relaxed" style="color: #1e293b;"></div>
+        </div>
+
+        <!-- MC Options -->
+        <div id="q-options" class="space-y-3 mb-6"></div>
+
+        <!-- Try Again Button (hidden until answer) -->
+        <div id="try-again-container" class="hidden mb-6">
+          <button onclick="tryAgain()" class="btn-secondary w-full">🔄 Try Again</button>
+        </div>
+
+        <!-- Writing Input -->
+        <div id="q-writing" class="hidden mb-6">
+          <textarea id="w-input" class="writing-input" placeholder="Gõ câu trả lời..."></textarea>
+          <button id="w-check" onclick="checkWriting()" class="btn-primary w-full mt-4">KIỂM TRA ĐÁP ÁN</button>
+        </div>
+
+        <!-- Explanation -->
+        <div id="q-explain" class="hidden explanation-section">
+          <div class="explanation-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            GIẢI THÍCH CHI TIẾT
+          </div>
+          <div id="q-explain-content" class="explanation-content"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex gap-4 mt-8">
+          <button id="btn-prev" onclick="navQ(-1)" class="flex-1 btn-secondary" style="display: none;">← Câu trước</button>
+          <button id="btn-next" onclick="navQ(1)" class="flex-1 btn-primary">Tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Home Button -->
+    <div class="sticky-home" onclick="goMenu()" title="Quay về Menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: white;">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+    </div>
+
+    <!-- Fireworks Container -->
+    <div id="fireworks-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30;"></div>
+  </div>
+
+  <script>
+    // ===== QUESTION DATA =====
+    const QUESTIONS = {
+      A: [
+        {id:1, q:'Choose the word whose underlined part differs from the other three in pronunciation.', opts:['crashed','landed','looked','helped'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. landed</div>
+        <div class="word-box"><b>Dịch:</b> Chọn từ có phần được gạch chân phát âm khác với ba từ còn lại.</div>
+        
+        <div class="section-header">📚 Phân tích Âm - Cách phát âm "-ed"</div>
+        <p><b>Quy tắc cơ bản:</b> Đuôi "-ed" có 3 cách phát âm tùy theo phụ âm cuối:</p>
+        <div class="word-box">
+          <b>/t/</b> - Nếu từ kết thúc bằng <span class="vocab-highlight">p, k, s, ʃ, θ, tʃ</span><br>
+          <b>/d/</b> - Nếu từ kết thúc bằng <span class="vocab-highlight">b, g, z, ʒ, v, ð, dʒ, m, n, ŋ, l</span><br>
+          <b>/ɪd/</b> - Nếu từ kết thúc bằng <span class="vocab-highlight">t hoặc d</span> (tạo thành một âm tiết riêng)
+        </div>
+
+        <p><b>Phân tích từng từ:</b></p>
+        <div class="word-box">
+          • <b>crashed</b> /kræʃt/ - sh + ed → /t/ (không tạo âm tiết thêm)<br>
+          • <b>landed</b> /ˈlændɪd/ - d + ed → /ɪd/ (tạo thành âm tiết riêng) ← 🔴 KHÁC!<br>
+          • <b>looked</b> /lʊkt/ - k + ed → /t/ (không tạo âm tiết thêm)<br>
+          • <b>helped</b> /helpt/ - p + ed → /t/ (không tạo âm tiết thêm)
+        </div>
+
+        <div class="section-header">💡 Kết luận</div>
+        <p><b>landed</b> là từ duy nhất có "-ed" phát âm như một âm tiết riêng biệt /ɪd/, tạo ra 3 âm tiết, khác với 3 từ còn lại đều phát âm /t/.</p>`},
+
+        {id:2, q:'Choose the word whose underlined part differs from the other three in pronunciation.', opts:['thank','thin','there','throw'], ans:2,
+        explain:`<div class="section-header">✅ Đáp án: C. there</div>
+        <div class="word-box"><b>Dịch:</b> Chọn từ có phần được gạch chân phát âm khác với ba từ còn lại.</div>
+        
+        <div class="section-header">📚 Phân biệt âm "th"</div>
+        <p><b>Hai cách phát âm "th":</b></p>
+        <div class="word-box">
+          <b>/θ/</b> (voiceless - không rung dây thanh âm) - phát âm nhẹ, gió<br>
+          <b>/ð/</b> (voiced - rung dây thanh âm) - phát âm nặng hơn, rung
+        </div>
+
+        <p><b>Quy tắc:</b></p>
+        <div class="word-box">
+          • /θ/: Thường xuất hiện ở <span class="vocab-highlight">đầu từ</span> (thank, think, thin, throw, etc.)<br>
+          • /ð/: Thường xuất hiện ở <span class="vocab-highlight">đầu từ với đạo hàm, hoặc giữa/cuối từ</span> (there, them, this, that, with, breathe, etc.)
+        </div>
+
+        <p><b>Phân tích từng từ:</b></p>
+        <div class="word-box">
+          • <b>thank</b> /θæŋk/ → /θ/ (voiceless)<br>
+          • <b>thin</b> /θɪn/ → /θ/ (voiceless)<br>
+          • <b>there</b> /ðeə/ → /ð/ (voiced) ← 🔴 KHÁC!<br>
+          • <b>throw</b> /θrəʊ/ → /θ/ (voiceless)
+        </div>
+
+        <div class="section-header">💡 Cách phân biệt</div>
+        <p>Đặt tay lên cổ họng: nếu cảm thấy rung là <b>/ð/</b>, không cảm thấy rung là <b>/θ/</b></p>`},
+
+        {id:3, q:'Choose the word that differs from the other three in pronunciation.', opts:['ceremony','costume','pocket','offerings'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. ceremony</div>
+        <div class="word-box"><b>Dịch:</b> Chọn từ phát âm khác với ba từ còn lại.</div>
+        
+        <div class="section-header">📚 Phân tích Cấu trúc Âm Tiết</div>
+        <p><b>Số âm tiết và trọng âm:</b></p>
+        <div class="word-box">
+          • <b>ceremony</b> /ˈserɪməni/ - 4 âm tiết, /'e/ rõ ràng<br>
+          • <b>costume</b> /ˈkɒstjuːm/ - 2 âm tiết<br>
+          • <b>pocket</b> /ˈpɒkɪt/ - 2 âm tiết<br>
+          • <b>offerings</b> /ˈɒfərɪŋz/ - 3 âm tiết
+        </div>
+
+        <p><b>Lý do ceremony khác:</b> Nó có âm /'e/ rõ ràng ở âm tiết thứ nhất, tạo nên sự khác biệt về cách phát âm so với ba từ còn lại.</p>`},
+
+        {id:4, q:'Choose the word that differs from the other three in the position of primary stress.', opts:['custom','explain','chopstick','manner'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. explain</div>
+        <div class="word-box"><b>Dịch:</b> Chọn từ có vị trí trọng âm khác với ba từ còn lại.</div>
+        
+        <div class="section-header">📚 Vị Trí Trọng Âm</div>
+        <p><b>Các từ khác:</b> Trọng âm ở âm tiết 1️⃣</p>
+        <div class="word-box">
+          • <b>CUS-tom</b> /ˈkʌstəm/ - Trọng âm ở âm tiết <b>1️⃣</b><br>
+          • <b>CHOP-stick</b> /ˈtʃɒpstɪk/ - Trọng âm ở âm tiết <b>1️⃣</b><br>
+          • <b>MAN-ner</b> /ˈmænə/ - Trọng âm ở âm tiết <b>1️⃣</b>
+        </div>
+
+        <p><b>Từ khác biệt:</b> Trọng âm ở âm tiết 2️⃣</p>
+        <div class="word-box">
+          • <b>ex-PLAIN</b> /ɪkˈspleɪn/ - Trọng âm ở âm tiết <b>2️⃣</b> ← 🔴 KHÁC!
+        </div>
+
+        <div class="section-header">💡 Quy tắc</div>
+        <p>Các từ có tiền tố như "ex-" thường có trọng âm không ở đầu từ.</p>`},
+
+        {id:5, q:'Choose the word that differs from the other three in the position of primary stress.', opts:['carnival','heritage','performance','decorate'], ans:2,
+        explain:`<div class="section-header">✅ Đáp án: C. performance</div>
+        <div class="word-box"><b>Dịch:</b> Chọn từ có vị trí trọng âm khác với ba từ còn lại.</div>
+        
+        <div class="section-header">📚 Vị Trí Trọng Âm So Sánh</div>
+        <div class="word-box">
+          • <b>CAR-ni-val</b> /ˈkɑːnɪvəl/ - Trọng âm ở âm tiết <b>1️⃣</b><br>
+          • <b>HER-i-tage</b> /ˈherɪtɪdʒ/ - Trọng âm ở âm tiết <b>1️⃣</b><br>
+          • <b>per-FOR-mance</b> /pəˈfɔːməns/ - Trọng âm ở âm tiết <b>2️⃣</b> ← 🔴 KHÁC!<br>
+          • <b>DEC-o-rate</b> /ˈdekəreɪt/ - Trọng âm ở âm tiết <b>1️⃣</b>
+        </div>
+
+        <div class="section-header">💡 Kết luận</div>
+        <p><b>performance</b> là từ duy nhất có trọng âm ở âm tiết 2️⃣, khác với ba từ còn lại đều có trọng âm ở âm tiết 1️⃣.</p>`}
+      ],
+      B: [
+        {id:6, q:'You _______ finish this exercise today because its deadline is next week.', opts:['must','mustn\'t','don\'t have to','shouldn\'t'], ans:2,
+        explain:`<div class="section-header">✅ Đáp án: C. don't have to</div>
+        <div class="word-box"><b>Dịch:</b> Bạn không cần phải hoàn thành bài tập này hôm nay vì hạn chót là tuần sau.</div>
+
+        <div class="section-header">📚 Từ Vựng Khóa</div>
+        <div class="word-box">
+          <b>deadline</b> (n): hạn chót, ngày hết hạn<br>
+          <b>exercise</b> (n): bài tập
+        </div>
+
+        <div class="section-header">🔤 Phân tích Phương Thức (Modal Verbs)</div>
+        <p><b>Sự khác biệt giữa các modal verbs:</b></p>
+        <div class="word-box">
+          <b>must</b>: <span class="vocab-highlight">phải (bắt buộc)</span> - yêu cầu cần thiết<br>
+          <b>mustn't</b>: <span class="vocab-highlight">không được phép (cấm đoán)</span> - nghiêm cấm<br>
+          <b>don't have to</b>: <span class="vocab-highlight">không cần thiết (tự chọn)</span> - không bắt buộc ✅<br>
+          <b>shouldn't</b>: <span class="vocab-highlight">không nên (khuyên bảo)</span> - lời khuyên
+        </div>
+
+        <p><b>Phân tích ngữ cảnh:</b> Vì "deadline is next week" (hạn chót là tuần sau), nên bạn không cần thiết phải hoàn thành hôm nay → <b>don't have to</b></p>
+
+        <div class="section-header">💡 Quy tắc</div>
+        <p>Khi nói cái gì đó "không cần thiết", dùng <b>don't have to</b>, không phải <b>mustn't</b> (cấm đoán) hay <b>shouldn't</b> (không nên).</p>`},
+
+        {id:7, q:'Last night, I _______ a strange noise outside my window.', opts:['hear','heard','have heard','hearing'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. heard</div>
+        <div class="word-box"><b>Dịch:</b> Tối qua, tôi nghe thấy một tiếng động lạ bên ngoài cửa sổ.</div>
+
+        <div class="section-header">🔤 Phân tích Thì Động Từ</div>
+        <div class="word-box">
+          <b>Dấu hiệu thời gian:</b> "Last night" (tối qua) → <span class="grammar-highlight">Quá khứ đơn</span>
+        </div>
+
+        <p><b>Cấu trúc Quá khứ đơn:</b> S + V2 (Past tense)</p>
+        <div class="word-box">
+          hear (V1) → heard (V2) - bất quy tắc
+        </div>
+
+        <div class="section-header">💡 Dạng bất quy tắc</div>
+        <p><b>hear</b> là động từ bất quy tắc, phải nhớ:</p>
+        <div class="word-box">
+          hear - heard - heard
+        </div>`},
+
+        {id:8, q:'She is the _______ student in our class.', opts:['more intelligent','most intelligent','intelligent','intelligenter'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. most intelligent</div>
+        <div class="word-box"><b>Dịch:</b> Cô ấy là học sinh thông minh nhất lớp chúng tôi.</div>
+
+        <div class="section-header">🔤 So Sánh Tính Từ Dài</div>
+        <p><b>Quy tắc chung:</b></p>
+        <div class="word-box">
+          <b>Tính từ ngắn (1-2 âm tiết):</b> S + be + adj-er + (than...)<br>
+          <b>Tính từ dài (3+ âm tiết):</b> S + be + <span class="grammar-highlight">the most + adj</span>
+        </div>
+
+        <p><b>Phân tích "intelligent":</b></p>
+        <div class="word-box">
+          in-tel-li-gent = 4 âm tiết → Tính từ dài<br>
+          → So sánh nhất: <b>the most intelligent</b> ✅
+        </div>
+
+        <div class="section-header">💡 Lưu ý</div>
+        <p>Không dùng "intelligenter" (sai ngữ pháp) - đó là cách cũ và không chuẩn mực.</p>`},
+
+        {id:9, q:'They _______ TV when the lights went out.', opts:['watched','were watching','watch','have watched'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. were watching</div>
+        <div class="word-box"><b>Dịch:</b> Họ đang xem TV khi đèn tắt.</div>
+
+        <div class="section-header">🔤 Quá Khứ Tiếp Diễn vs Quá Khứ Đơn</div>
+        <p><b>Cấu trúc cơ bản:</b></p>
+        <div class="word-box">
+          <b>Quá khứ tiếp diễn:</b> S + was/were + V-ing (hành động đang xảy ra)<br>
+          <b>Quá khứ đơn:</b> S + V2 (hành động xảy ra và kết thúc)
+        </div>
+
+        <p><b>Sử dụng hai thì cùng lúc:</b></p>
+        <div class="word-box">
+          S + was/were + V-ing + <span class="grammar-highlight">when</span> + S + V2
+        </div>
+
+        <p><b>Phân tích:</b></p>
+        <div class="word-box">
+          They were watching TV = đang xem (hành động chủ yếu)<br>
+          when the lights went out = khi đèn tắt (sự kiện xảy ra, cắt ngang)
+        </div>`},
+
+        {id:10, q:'This film is _______ than the one we saw last week.', opts:['interesting','more interesting','most interesting','the most interesting'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. more interesting</div>
+        <div class="word-box"><b>Dịch:</b> Bộ phim này thú vị hơn bộ phim chúng ta xem tuần trước.</div>
+
+        <div class="section-header">🔤 So Sánh Hơn - Tính Từ Dài</div>
+        <p><b>Cấu trúc so sánh hơn:</b></p>
+        <div class="word-box">
+          <b>Tính từ dài:</b> more + adj + than...
+        </div>
+
+        <p><b>Phân tích "interesting":</b></p>
+        <div class="word-box">
+          in-ter-est-ing = 4 âm tiết → Tính từ dài<br>
+          → So sánh hơn: <b>more interesting than</b> ✅
+        </div>
+
+        <div class="section-header">💡 Lưu ý</div>
+        <p><b>Không dùng:</b> "interestinger" (sai ngữ pháp)</p>`},
+
+        {id:11, q:'My mother _______ cooking dinner at 6 p.m. yesterday.', opts:['is','was','were','are'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. was</div>
+        <div class="word-box"><b>Dịch:</b> Mẹ tôi đang nấu bữa tối lúc 6 giờ chiều hôm qua.</div>
+
+        <div class="section-header">🔤 Quá Khứ Tiếp Diễn - Be Động Từ</div>
+        <p><b>Cấu trúc quá khứ tiếp diễn:</b></p>
+        <div class="word-box">
+          S + <span class="grammar-highlight">was/were</span> + V-ing
+        </div>
+
+        <p><b>Lựa chọn was vs were:</b></p>
+        <div class="word-box">
+          <b>was:</b> I, he, she, it (số ít)<br>
+          <b>were:</b> we, you, they (số nhiều)
+        </div>
+
+        <p><b>Phân tích:</b> "My mother" (mẹ tôi) = chủ ngữ số ít → dùng <b>was</b> ✅</p>`},
+
+        {id:12, q:'You _______ eat too much candy. It\'s bad for your teeth.', opts:['should','shouldn\'t','must','have to'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. shouldn't</div>
+        <div class="word-box"><b>Dịch:</b> Bạn không nên ăn quá nhiều kẹo. Nó có hại cho răng.</div>
+
+        <div class="section-header">🔤 Modal Verbs - Khuyên Bảo</div>
+        <div class="word-box">
+          <b>should:</b> nên (khuyên bảo tích cực)<br>
+          <b>shouldn't:</b> <span class="grammar-highlight">không nên (khuyên bảo tiêu cực)</span> ✅<br>
+          <b>must:</b> phải (bắt buộc)<br>
+          <b>have to:</b> phải (cần thiết)
+        </div>
+
+        <p><b>Phân tích ngữ cảnh:</b> Câu nói có tính cảnh báo, khuyên bảo không nên ăn nhiều kẹo → <b>shouldn't</b></p>`},
+
+        {id:13, q:'She _______ to school by bus every day.', opts:['go','goes','going','went'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. goes</div>
+        <div class="word-box"><b>Dịch:</b> Cô ấy đi học bằng xe buýt mỗi ngày.</div>
+
+        <div class="section-header">🔤 Hiện Tại Đơn - Thêm s/es</div>
+        <div class="word-box">
+          <b>Dấu hiệu thời gian:</b> "every day" (mỗi ngày) → <span class="grammar-highlight">Hiện tại đơn</span>
+        </div>
+
+        <p><b>Quy tắc:</b> Với chủ ngữ he, she, it → động từ thêm -s/-es</p>
+        <div class="word-box">
+          She = chủ ngữ số ít (she = she)<br>
+          go → <b>goes</b> ✅
+        </div>
+
+        <div class="section-header">💡 Quy tắc thêm -s/-es</div>
+        <div class="word-box">
+          • Động từ kết thúc bằng x, z, s, sh, ch → thêm -es: go → goes (ngoại lệ)<br>
+          • Cách nhớ: "go" là ngoại lệ đặc biệt: go → goes
+        </div>`},
+
+        {id:14, q:'Tet is the most important _______ in Vietnam.', opts:['festival','game','sport','food'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. festival</div>
+        <div class="word-box"><b>Dịch:</b> Tết là lễ hội quan trọng nhất ở Việt Nam.</div>
+
+        <div class="section-header">📚 Từ Vựng - Loại Danh Từ</div>
+        <div class="word-box">
+          <b>festival</b> (n): <span class="vocab-highlight">lễ hội</span> - sự kiện lớn, tập thể<br>
+          <b>game</b> (n): trò chơi<br>
+          <b>sport</b> (n): thể thao<br>
+          <b>food</b> (n): thức ăn
+        </div>
+
+        <p><b>Phân tích:</b> Tết là một lễ hội truyền thống lớn của Việt Nam → dùng <b>festival</b> ✅</p>
+
+        <div class="section-header">💡 Văn hóa Việt Nam</div>
+        <p>Tết Nguyên Đán (Tết) là Di sản Văn hóa Phi vật thể Đại diện của Nhân loại được UNESCO công nhận vào năm 2016.</p>`},
+
+        {id:15, q:'The children _______ happily in the park when it started to rain.', opts:['play','played','were playing','have played'], ans:2,
+        explain:`<div class="section-header">✅ Đáp án: C. were playing</div>
+        <div class="word-box"><b>Dịch:</b> Bọn trẻ đang chơi vui vẻ trong công viên thì trời bắt đầu mưa.</div>
+
+        <div class="section-header">🔤 Quá Khứ Tiếp Diễn + Quá Khứ Đơn</div>
+        <p><b>Cấu trúc kết hợp:</b></p>
+        <div class="word-box">
+          S + was/were + V-ing + when + S + V2
+        </div>
+
+        <p><b>Giải thích:</b></p>
+        <div class="word-box">
+          The children were playing = đang chơi (hành động chủ yếu)<br>
+          when it started to rain = khi trời bắt đầu mưa (sự kiện cắt ngang)
+        </div>
+
+        <p><b>Chú ý:</b> "The children" (số nhiều) → dùng <b>were</b> ✅</p>`},
+
+        {id:16, q:'We _______ go to the museum. It\'s free today!', opts:['shouldn\'t','mustn\'t','don\'t have to','should'], ans:3,
+        explain:`<div class="section-header">✅ Đáp án: D. should</div>
+        <div class="word-box"><b>Dịch:</b> Chúng ta nên đi bảo tàng. Hôm nay miễn phí!</div>
+
+        <div class="section-header">🔤 Modal Verbs - Khuyên Bảo Tích Cực</div>
+        <div class="word-box">
+          <b>should:</b> <span class="grammar-highlight">nên</span> - lời khuyên, gợi ý ✅<br>
+          <b>shouldn't:</b> không nên (khuyên bảo tiêu cực)<br>
+          <b>mustn't:</b> không được phép<br>
+          <b>don't have to:</b> không cần thiết
+        </div>
+
+        <p><b>Phân tích ngữ cảnh:</b> "It's free today" (miễn phí hôm nay) = lý do tốt để đi → <b>should</b> (nên đi)</p>`},
+
+        {id:17, q:'Ha Long Bay is one of the most beautiful _______ in the world.', opts:['wonders','schools','hospitals','stations'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. wonders</div>
+        <div class="word-box"><b>Dịch:</b> Vịnh Hạ Long là một trong những kỳ quan đẹp nhất thế giới.</div>
+
+        <div class="section-header">📚 Từ Vựng - Địa Danh Nổi Tiếng</div>
+        <div class="word-box">
+          <b>wonders</b> (n): <span class="vocab-highlight">kỳ quan</span> - những nơi đẹp tự nhiên hoặc nhân tạo tuyệt vời<br>
+          <b>schools</b> (n): trường học<br>
+          <b>hospitals</b> (n): bệnh viện<br>
+          <b>stations</b> (n): trạm, ga
+        </div>
+
+        <p><b>Phân tích:</b> Vịnh Hạ Long được UNESCO công nhận là Di sản Thiên nhiên Thế giới → <b>wonders</b> ✅</p>
+
+        <div class="section-header">💡 Bảy Kỳ Quan Thế Giới Mới</div>
+        <p>Vịnh Hạ Long (Ha Long Bay), Việt Nam là một trong những kỳ quan thiên nhiên tuyệt vời nhất trên thế giới.</p>`},
+
+        {id:18, q:'_______ did you go last summer? – I went to Da Nang.', opts:['What','Where','When','How'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. Where</div>
+        <div class="word-box"><b>Dịch:</b> Bạn đã đi đâu mùa hè năm ngoái? – Tôi đã đi Đà Nẵng.</div>
+
+        <div class="section-header">🔤 Câu Hỏi Wh- (Wh-Questions)</div>
+        <p><b>Các từ hỏi khác nhau:</b></p>
+        <div class="word-box">
+          <b>What:</b> cái gì? (về sự vật)<br>
+          <b>Where:</b> <span class="grammar-highlight">ở đâu?</span> (về địa điểm) ✅<br>
+          <b>When:</b> khi nào? (về thời gian)<br>
+          <b>How:</b> như thế nào? (về cách thức)
+        </div>
+
+        <p><b>Phân tích:</b> Câu trả lời "Da Nang" = một địa điểm → câu hỏi phải là <b>Where</b> ✅</p>
+
+        <p><b>Cấu trúc:</b></p>
+        <div class="word-box">
+          Where + did + you + go + last summer?
+        </div>`},
+
+        {id:19, q:'She felt _______ when she watched the horror film alone.', opts:['scared','boring','excited','happy'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. scared</div>
+        <div class="word-box"><b>Dịch:</b> Cô ấy cảm thấy sợ hãi khi xem phim kinh dị một mình.</div>
+
+        <div class="section-header">📚 Tính Từ Mô Tả Cảm Xúc</div>
+        <div class="word-box">
+          <b>scared:</b> <span class="vocab-highlight">sợ hãi, hoảng sợ</span> ✅<br>
+          <b>boring:</b> chán, nhàm chán<br>
+          <b>excited:</b> phấn khích, hứng thú<br>
+          <b>happy:</b> vui, hạnh phúc
+        </div>
+
+        <p><b>Phân tích:</b> "Horror film" (phim kinh dị) + "alone" (một mình) → người xem thường cảm thấy <b>scared</b> ✅</p>
+
+        <div class="section-header">💡 Tính Từ -ed vs -ing</div>
+        <p>• <b>-ed</b> (scared, bored): mô tả cảm xúc của <span class="vocab-highlight">người</span><br>
+        • <b>-ing</b> (scary, boring): mô tả tính chất của <span class="vocab-highlight">sự vật</span></p>`},
+
+        {id:20, q:'This street is _______ than that one.', opts:['narrow','narrower','narrowest','more narrow'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. narrower</div>
+        <div class="word-box"><b>Dịch:</b> Con đường này hẹp hơn con đường kia.</div>
+
+        <div class="section-header">🔤 So Sánh Hơn - Tính Từ Ngắn</div>
+        <p><b>Quy tắc so sánh hơn:</b></p>
+        <div class="word-box">
+          <b>Tính từ ngắn (1-2 âm tiết):</b> <span class="grammar-highlight">adj + -er + than</span>
+        </div>
+
+        <p><b>Phân tích "narrow":</b></p>
+        <div class="word-box">
+          narrow = 2 âm tiết → Tính từ ngắn<br>
+          narrow → <b>narrower</b> ✅
+        </div>
+
+        <div class="section-header">💡 Quy tắc thêm -er</div>
+        <p>• narrow: narrow + er = narrower (chỉ thêm -er, không thay đổi)<br>
+        • Không dùng "more narrow" (sai)</p>`},
+
+        {id:21, q:'People often _______ fireworks on New Year\'s Eve.', opts:['set off','turn on','take off','put on'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. set off</div>
+        <div class="word-box"><b>Dịch:</b> Mọi người thường đốt/bắn pháo hoa vào đêm Giao thừa.</div>
+
+        <div class="section-header">📚 Cụm Động Từ (Phrasal Verbs)</div>
+        <div class="word-box">
+          <b>set off (fireworks):</b> <span class="vocab-highlight">đốt/bắn pháo hoa</span> ✅<br>
+          <b>turn on:</b> bật (thiết bị)<br>
+          <b>take off:</b> cất cánh (máy bay), tháo (quần áo)<br>
+          <b>put on:</b> mặc, bật (âm thanh)
+        </div>
+
+        <p><b>Giải thích:</b> "Set off fireworks" là cụm từ cố định trong tiếng Anh để nói về việc bắn pháo hoa.</p>
+
+        <div class="section-header">💡 Ngữ Cảnh Văn Hóa</div>
+        <p>New Year's Eve (Đêm Giao thừa) là đêm 31 tháng 12, người ta thường đốt pháo hoa để chào năm mới.</p>`},
+
+        {id:22, q:'I find horror movies terrifying.', opts:['awful','frightening','fascinating','interesting'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. frightening</div>
+        <div class="word-box"><b>Dịch:</b> Tôi thấy phim kinh dị rất đáng sợ.</div>
+
+        <div class="section-header">📚 Từ Đồng Nghĩa (Synonyms)</div>
+        <div class="word-box">
+          <b>terrifying</b> ≈ <b>frightening</b> (cả hai đều = <span class="vocab-highlight">đáng sợ, gây sợ hãi</span>) ✅<br>
+          <b>awful:</b> tệ tục, khủng khiếp<br>
+          <b>fascinating:</b> hấp dẫn, mê hoặc<br>
+          <b>interesting:</b> thú vị
+        </div>
+
+        <p><b>Phân tích:</b> "Terrifying" = gây sợ hãi → từ gần nghĩa nhất là <b>frightening</b> ✅</p>
+
+        <div class="section-header">💡 Kỹ Năng: Tìm Từ Đồng Nghĩa</div>
+        <p>Khi tìm từ gần nghĩa nhất, hãy chú ý đến:<br>
+        1. Ý nghĩa chính<br>
+        2. Ngữ cảnh sử dụng<br>
+        3. Mức độ chính thức của từ</p>`},
+
+        {id:23, q:'Look at the sign: "WARNING SECURITY CAMERAS IN USE". What does it mean?', opts:['Cameras can only be used for security purposes.','This area is supervised by camera.','You must look after your cameras.','Cameras can be used freely.'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. This area is supervised by camera.</div>
+        <div class="word-box"><b>Dịch:</b> Biển báo "CẢNH BÁO: CAMERA AN NINH ĐANG HOẠT ĐỘNG" có nghĩa là khu vực này được giám sát bằng camera.</div>
+
+        <div class="section-header">📚 Hiểu Biển Báo (Sign Reading)</div>
+        <div class="word-box">
+          <b>Security cameras in use:</b> = camera bảo mật đang hoạt động = <span class="vocab-highlight">khu vực được giám sát</span> ✅
+        </div>
+
+        <p><b>Phân tích các lựa chọn:</b></p>
+        <div class="word-box">
+          A. Cameras can only be used for security purposes. ✗ (không đúng nghĩa)<br>
+          B. This area is supervised by camera. ✅ (đúng)<br>
+          C. You must look after your cameras. ✗ (không liên quan)<br>
+          D. Cameras can be used freely. ✗ (trái ngược)
+        </div>`},
+
+        {id:24, q:'Look at the voucher: "TWO MEALS FOR THE PRICE OF ONE WITH THIS VOUCHER". What can you do with it?', opts:['You must use this voucher to pay.','You can pay less for your meals with this voucher.','You can buy only two meals.','You cannot buy meals without it.'], ans:1,
+        explain:`<div class="section-header">✅ Đáp án: B. You can pay less for your meals with this voucher.</div>
+        <div class="word-box"><b>Dịch:</b> Phiếu giảm giá "Hai bữa ăn với giá của một" = bạn có thể thanh toán ít hơn.</div>
+
+        <div class="section-header">📚 Hiểu Phiếu Giảm Giá (Voucher Reading)</div>
+        <p><b>Ý nghĩa:</b> "Two meals for the price of one" = 2 bữa với giá 1 bữa = <span class="vocab-highlight">tiết kiệm 50%</span> ✅</p>
+
+        <p><b>Phân tích:</b> Với phiếu này, bạn mua 2 bữa nhưng chỉ phải trả tiền 1 bữa → thanh toán ít hơn</p>`},
+
+        {id:25, q:'Find the error: "This is an unique custom of this ethnic group."', opts:['an','unique','custom','ethnic group'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. an</div>
+        <div class="word-box"><b>Dịch:</b> "This is an unique custom..." → "This is a unique custom..." (Đây là một phong tục độc đáo của nhóm dân tộc này.)</div>
+
+        <div class="section-header">🔤 Quy Tắc: a/an</div>
+        <p><b>Dùng dựa trên âm phát âm, không phải chữ cái:</b></p>
+        <div class="word-box">
+          <b>a:</b> dùng trước âm consonant (phụ âm)<br>
+          <b>an:</b> dùng trước âm vowel (nguyên âm)
+        </div>
+
+        <p><b>Phân tích "unique":</b></p>
+        <div class="word-box">
+          unique /juːˈniːk/ → bắt đầu bằng âm /j/ (consonant)<br>
+          → dùng <b>a unique</b> ✅<br>
+          ✗ (sai) "an unique"
+        </div>
+
+        <div class="section-header">💡 Ví Dụ Khác</div>
+        <p>• a universal rule (bắt đầu bằng /j/)<br>
+        • a university (bắt đầu bằng /j/)<br>
+        • an umbrella (bắt đầu bằng /ʌ/)</p>`},
+
+        {id:26, q:'Find the error: "He is an interested person."', opts:['is','an','interested','person'], ans:2,
+        explain:`<div class="section-header">✅ Đáp án: C. interested</div>
+        <div class="word-box"><b>Dịch:</b> "He is an interested person." → "He is an interesting person." (Anh ấy là một người thú vị.)</div>
+
+        <div class="section-header">🔤 Tính Từ -ed vs -ing</div>
+        <p><b>Phân biệt cách sử dụng:</b></p>
+        <div class="word-box">
+          <b>-ed tính từ:</b> mô tả cảm xúc/trạng thái của <span class="vocab-highlight">người</span><br>
+          • I am interested in art. (Tôi quan tâm đến nghệ thuật)<br><br>
+          <b>-ing tính từ:</b> mô tả tính chất của <span class="vocab-highlight">sự vật/người</span><br>
+          • He is an interesting person. (Anh ấy là một người thú vị)
+        </div>
+
+        <p><b>Phân tích:</b> Muốn nói "một người thú vị" → dùng <b>interesting person</b> ✅</p>
+
+        <div class="section-header">💡 Quy Tắc Chung</div>
+        <p>Khi mô tả tính chất của người/sự vật (chứ không phải cảm xúc), dùng tính từ -ing.</p>`},
+
+        {id:27, q:'Find the error: "You should to obey the rules in the cinema."', opts:['should to obey','the cinema','turning off','your mobile phone'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. should to obey</div>
+        <div class="word-box"><b>Dịch:</b> "You should to obey the rules..." → "You should obey the rules in the cinema." (Bạn nên tuân theo các quy tắc trong rạp chiếu phim.)</div>
+
+        <div class="section-header">🔤 Modal Verbs + Bare Infinitive</div>
+        <p><b>Quy tắc cơ bản:</b></p>
+        <div class="word-box">
+          <span class="grammar-highlight">Modal verb + V (bare infinitive)</span><br>
+          <b>KHÔNG dùng "to"</b> sau modal verbs
+        </div>
+
+        <p><b>Các modal verbs chính:</b></p>
+        <div class="word-box">
+          • should + V (nên)<br>
+          • must + V (phải)<br>
+          • can + V (có thể)<br>
+          • will + V (sẽ)<br>
+          • may + V (có thể)
+        </div>
+
+        <p><b>Sai:</b> You should to obey...<br>
+        <b>Đúng:</b> You should obey... ✅</p>`},
+
+        {id:28, q:'Find the error: "Although being tired, Summer still went to the sports club."', opts:['Although','being tired','still went','after school'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. Although</div>
+        <div class="word-box"><b>Dịch:</b> "Although being tired..." → "Despite being tired, Summer still went to the sports club." (Mặc dù mệt mỏi, Summer vẫn đi đến câu lạc bộ thể thao.)</div>
+
+        <div class="section-header">🔤 Although vs Despite/In spite of</div>
+        <p><b>Quy tắc sử dụng:</b></p>
+        <div class="word-box">
+          <b>Although:</b> liên từ (conjunction) → dùng với <span class="grammar-highlight">mệnh đề (S + V)</span><br>
+          <b>Despite/In spite of:</b> giới từ (preposition) → dùng với <span class="grammar-highlight">N / V-ing</span>
+        </div>
+
+        <p><b>Ví dụ đúng:</b></p>
+        <div class="word-box">
+          ✅ Although she is tired, she still went... (liên từ + mệnh đề)<br>
+          ✅ Despite being tired, she still went... (giới từ + V-ing)<br>
+          ✗ Although being tired, she still went... (sai)
+        </div>
+
+        <p><b>Sửa câu:</b> "Despite being tired, Summer still went to the sports club."</p>`},
+
+        {id:29, q:'Anna: "Excuse me. Where\'s the train station?" Sol: "_______"', opts:['Go to the end of the road. You can\'t miss it.','Not way, sorry','Look it up in a dictionary!','There\'s no traffic near here.'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. Go to the end of the road. You can't miss it.</div>
+        <div class="word-box"><b>Dịch:</b> A: "Xin lỗi. Nhà ga tàu ở đâu?" B: "Đi đến cuối con đường. Bạn không thể nhỡ nó."</div>
+
+        <div class="section-header">📚 Giao Tiếp - Chỉ Đường</div>
+        <p><b>Khi ai hỏi về địa điểm:</b></p>
+        <div class="word-box">
+          Câu hỏi: "Where is...?"<br>
+          Câu trả lời nên: → Chỉ đường, vị trí ✅
+        </div>
+
+        <p><b>Phân tích các lựa chọn:</b></p>
+        <div class="word-box">
+          A. Go to the end of the road. You can't miss it. ✅ (chỉ đường)<br>
+          B. Not way, sorry ✗ (sai ngữ pháp)<br>
+          C. Look it up in a dictionary! ✗ (không hợp lý)<br>
+          D. There's no traffic near here. ✗ (không liên quan)
+        </div>
+
+        <div class="section-header">💡 Cách Chỉ Đường Tốt</div>
+        <p>Nên sử dụng những cụm từ như: "Go straight", "Turn left/right", "You can't miss it", "It's near the..."</p>`},
+
+        {id:30, q:'John: "How do you do?" Jelly: "_______"', opts:['How do you do?','I\'m a bartender.','Everything is OK!','I\'m fine, thanks!'], ans:0,
+        explain:`<div class="section-header">✅ Đáp án: A. How do you do?</div>
+        <div class="word-box"><b>Dịch:</b> J: "Rất vui được gặp bạn." J: "Rất vui được gặp bạn."</div>
+
+        <div class="section-header">📚 Cách Chào Hỏi Lịch Sự</div>
+        <p><b>Phân biệt hai cách hỏi:</b></p>
+        <div class="word-box">
+          <b>"How do you do?":</b> Lời chào <span class="vocab-highlight">lịch sự (formal greeting)</span> khi gặp người lần đầu<br>
+          → Trả lời: "How do you do?" (lặp lại) ✅<br><br>
+          <b>"How are you?":</b> Câu hỏi thường ngày<br>
+          → Trả lời: "I'm fine, thanks" hoặc "Very well, thank you"
+        </div>
+
+        <p><b>Lưu ý quan trọng:</b> "How do you do?" KHÔNG phải là câu hỏi thực sự về sức khỏe, nó chỉ là lời chào lịch sự.</p>
+
+        <p><b>Phân tích các lựa chọn:</b></p>
+        <div class="word-box">
+          A. How do you do? ✅ (trả lời đúng theo quy tắc)<br>
+          B. I'm a bartender. ✗ (sai)<br>
+          C. Everything is OK! ✗ (không chuẩn)<br>
+          D. I'm fine, thanks! ✗ (cho "How are you?", không phải "How do you do?")
+        </div>`}
+      ],
+      C: [
+        {id:31, q:'Dong Xuan market is in the center of Hoan Kiem district, Hanoi. It is one of the oldest and largest (31) __________ in the area.', opts:['markets','houses','bookshops','money'], ans:0, passage:'C31',
+        explain:`<div class="section-header">✅ Đáp án: A. markets</div>
+        <div class="word-box"><b>Dịch:</b> Chợ Đông Xuân nằm ở trung tâm quận Hoàn Kiếm, Hà Nội. Đó là một trong những chợ lâu đời nhất và lớn nhất khu vực.</div>
+
+        <div class="section-header">📚 Từ Vựng - Loại Địa Điểm</div>
+        <div class="word-box">
+          <b>markets</b> (n): <span class="vocab-highlight">chợ</span> ✅<br>
+          <b>houses</b> (n): nhà cửa<br>
+          <b>bookshops</b> (n): hiệu sách<br>
+          <b>money</b> (n): tiền bạc
+        </div>
+
+        <p><b>Phân tích ngữ cảnh:</b> "one of the oldest and largest ____ in the area" (một trong những cái lâu đời và lớn nhất khu vực) + Tiêu đề là "Dong Xuan market" → cần danh từ chỉ địa điểm = <b>markets</b> ✅</p>`},
+
+        {id:32, q:'Inside the market, there are many (32) __________ shops selling different clothes, footwear, drinks and even seafood.', opts:['heavy','local','light','dangerous'], ans:1, passage:'C31',
+        explain:`<div class="section-header">✅ Đáp án: B. local</div>
+        <div class="word-box"><b>Dịch:</b> Trong chợ, có nhiều cửa hàng địa phương bán quần áo, giày dép, đồ uống và cả hải sản.</div>
+
+        <div class="section-header">📚 Tính Từ Mô Tả Cửa Hàng</div>
+        <div class="word-box">
+          <b>local</b> (adj): <span class="vocab-highlight">địa phương, địa phương</span> ✅<br>
+          <b>heavy</b> (adj): nặng<br>
+          <b>light</b> (adj): nhẹ<br>
+          <b>dangerous</b> (adj): nguy hiểm
+        </div>
+
+        <p><b>Phân tích:</b> "many ____ shops selling different clothes..." → tính từ chỉ loại cửa hàng → <b>local shops</b> (cửa hàng địa phương) ✅</p>`},
+
+        {id:33, q:'You can buy meat from any (33) __________ in the place.', opts:['pharmacy','bakery','newsagent\'s','butcher\'s'], ans:3, passage:'C31',
+        explain:`<div class="section-header">✅ Đáp án: D. butcher's</div>
+        <div class="word-box"><b>Dịch:</b> Bạn có thể mua thịt từ bất kỳ cửa hàng thịt nào tại chợ.</div>
+
+        <div class="section-header">📚 Từ Vựng - Loại Cửa Hàng</div>
+        <div class="word-box">
+          <b>butcher's</b> (n): <span class="vocab-highlight">cửa hàng bán thịt</span> ✅<br>
+          <b>pharmacy</b> (n): nhà thuốc<br>
+          <b>bakery</b> (n): tiệm bánh<br>
+          <b>newsagent's</b> (n): cửa hàng bán báo, tạp chí
+        </div>
+
+        <p><b>Phân tích:</b> "You can buy meat from any ____" → nơi bán thịt = <b>butcher's</b> ✅</p>
+
+        <div class="section-header">💡 Lưu Ý Chính Tả</div>
+        <p>butcher's = possessive form (dạng sở hữu) để chỉ "cửa hàng của người bán thịt"</p>`},
+
+        {id:34, q:'(34) __________ their low price, all the clothes, shoes and souvenirs in the market are of good quality.', opts:['Although','However','Despite','In spite'], ans:2, passage:'C31',
+        explain:`<div class="section-header">✅ Đáp án: C. Despite</div>
+        <div class="word-box"><b>Dịch:</b> Mặc dù giá thấp, tất cả quần áo, giày dép và đồ lưu niệm trong chợ đều có chất lượng tốt.</div>
+
+        <div class="section-header">🔤 Liên Từ Nhượng Bộ - Prepositions of Contrast</div>
+        <p><b>Quy tắc sử dụng:</b></p>
+        <div class="word-box">
+          <b>Although:</b> liên từ → dùng với mệnh đề (S + V)<br>
+          <b>Despite / In spite of:</b> giới từ → dùng với N / V-ing ✅<br>
+          <b>However:</b> trạng từ nối → dùng để nối hai câu độc lập
+        </div>
+
+        <p><b>Phân tích câu:</b> "(34) ____ their low price" → sau cần danh từ "price" → dùng giới từ = <b>Despite</b> ✅</p>
+
+        <p><b>Lưu ý:</b> "In spite" không dùng đơn độc, phải là "In spite of"</p>`},
+
+        {id:35, q:'You can also enjoy delicious street food in the (35) __________ in Dong Xuan alley.', opts:['food court','wallet','greengrocer\'s','pocket'], ans:0, passage:'C31',
+        explain:`<div class="section-header">✅ Đáp án: A. food court</div>
+        <div class="word-box"><b>Dịch:</b> Bạn cũng có thể thưởng thức đồ ăn đường phố ngon lạ trong khu ăn uống tại hẻm Đông Xuân.</div>
+
+        <div class="section-header">📚 Từ Vựng - Khu Ăn Uống</div>
+        <div class="word-box">
+          <b>food court</b> (n): <span class="vocab-highlight">khu ăn uống (nơi có nhiều cửa hàng ăn uống)</span> ✅<br>
+          <b>wallet</b> (n): ví tiền<br>
+          <b>greengrocer's</b> (n): cửa hàng rau quả<br>
+          <b>pocket</b> (n): túi áo
+        </div>
+
+        <p><b>Phân tích:</b> "enjoy delicious street food in the ____" → nơi ăn uống = <b>food court</b> ✅</p>`},
+
+        {id:36, q:'At school, Linda can use her mobiles __________ .', opts:['in her class','in the free time','in the cafeteria','in the website lesson'], ans:1, passage:'C36',
+        explain:`<div class="section-header">✅ Đáp án: B. in the free time</div>
+        <div class="word-box"><b>Dịch:</b> Tại trường, Linda có thể sử dụng điện thoại của cô ấy vào thời gian rảnh.</div>
+
+        <div class="section-header">📖 Thông Tin Từ Bài Đọc</div>
+        <p><b>Trích dẫn từ bài:</b> "We mustn't use mobiles in class, but we can use them in our free time."</p>
+
+        <p><b>Giải thích:</b> Theo bài đọc, có thể dùng điện thoại vào thời gian rảnh (free time) ✅</p>`},
+
+        {id:37, q:'Linda will __________ next Friday.', opts:['prepare for an exam','do homework assignment','have an exam','read a history book'], ans:2, passage:'C36',
+        explain:`<div class="section-header">✅ Đáp án: C. have an exam</div>
+        <div class="word-box"><b>Dịch:</b> Linda sẽ thi kỳ thi vào thứ Sáu tuần sau.</div>
+
+        <div class="section-header">📖 Thông Tin Từ Bài Đọc</div>
+        <p><b>Trích dẫn từ bài:</b> "At the moment, we are preparing for the exam next Friday."</p>
+
+        <p><b>Giải thích:</b> Đang chuẩn bị cho kỳ thi tuần sau = sẽ có kỳ thi tuần sau (have an exam) ✅</p>`},
+
+        {id:38, q:'Minh\'s favourite sport is __________ .', opts:['football','basketball','baseball','robot game'], ans:1, passage:'C36',
+        explain:`<div class="section-header">✅ Đáp án: B. basketball</div>
+        <div class="word-box"><b>Dịch:</b> Môn thể thao yêu thích của Minh là bóng rổ.</div>
+
+        <div class="section-header">📖 Thông Tin Từ Bài Đọc</div>
+        <p><b>Trích dẫn từ bài:</b> "I think I like physical education the most. I like playing basketball with my friends."</p>
+
+        <p><b>Giải thích:</b> Minh nói thích chơi bóng rổ với bạn bè → bóng rổ là môn thể thao yêu thích ✅</p>`},
+
+        {id:39, q:'Minh doesn\'t like __________ .', opts:['doing science experiments','painting pictures','eating breakfast at school','studying chemistry and physics'], ans:3, passage:'C36',
+        explain:`<div class="section-header">✅ Đáp án: D. studying chemistry and physics</div>
+        <div class="word-box"><b>Dịch:</b> Minh không thích học hóa học và vật lý.</div>
+
+        <div class="section-header">📖 Thông Tin Từ Bài Đọc</div>
+        <p><b>Trích dẫn từ bài:</b> "I don't like science subjects... During our chemistry and physics lessons, we do experiments."</p>
+
+        <p><b>Giải thích:</b> Minh nói không thích các môn khoa học bao gồm hóa và vật lý ✅</p>`},
+
+        {id:40, q:'Wearing __________ makes Minh feel comfortable.', opts:['shorts','shirts','uniform','casual clothes'], ans:3, passage:'C36',
+        explain:`<div class="section-header">✅ Đáp án: D. casual clothes</div>
+        <div class="word-box"><b>Dịch:</b> Mặc quần áo thường ngày làm cho Minh cảm thấy thoải mái.</div>
+
+        <div class="section-header">📖 Thông Tin Từ Bài Đọc</div>
+        <p><b>Trích dẫn từ bài:</b> "My uniform is beautiful, but I want to wear my casual clothes more. They make me feel comfortable."</p>
+
+        <p><b>Giải thích:</b> Minh nói quần áo thường ngày (casual clothes) khiến cô cảm thấy thoải mái ✅</p>`}
+      ],
+      D: [
+        {id:41, type:'rearrange', q:'Sắp xếp: display/ firework/ watch/ to/ like/ the/ you/ Would?', answer:'Would you like to watch the firework display?',
+        explain:`<div class="section-header">✅ Đáp án: Would you like to watch the firework display?</div>
+        <div class="word-box"><b>Dịch:</b> Bạn có muốn xem trình diễn pháo hoa không?</div>
+
+        <div class="section-header">🔤 Cấu Trúc Lời Mời</div>
+        <p><b>Cấu trúc:</b> <span class="grammar-highlight">Would you like + to-V...?</span></p>
+        <div class="word-box">
+          <b>Ví dụ:</b><br>
+          • Would you like to have dinner?<br>
+          • Would you like to watch a movie?<br>
+          • Would you like to join us?
+        </div>
+
+        <p><b>Từ vựng:</b> <b>firework display</b> = màn trình diễn pháo hoa (cụm danh từ)</p>`},
+
+        {id:42, type:'rearrange', q:'Sắp xếp: Thanks/ technology,/ now/ can/ for/ preserve/ our/ to/ culture/ future/ we/ generations.', answer:'Thanks for technology, we can now preserve our culture to future generations.',
+        explain:`<div class="section-header">✅ Đáp án: Thanks for technology, we can now preserve our culture to future generations.</div>
+        <div class="word-box"><b>Dịch:</b> Nhờ vào công nghệ, chúng ta có thể bảo tồn văn hóa của mình cho các thế hệ tương lai.</div>
+
+        <div class="section-header">🔤 Cấu Trúc Cảm Tạ + Modal Verb</div>
+        <p><b>Cấu trúc 1:</b> Thanks for + N/V-ing (cảm tạ)</p>
+        <div class="word-box">
+          • Thanks for your help<br>
+          • Thanks for coming
+        </div>
+
+        <p><b>Cấu trúc 2:</b> S + can + V + to (khả năng) + mục đích</p>
+        <div class="word-box">
+          • We can preserve our culture<br>
+          • to future generations = cho các thế hệ tương lai (mục đích)
+        </div>`},
+
+        {id:43, type:'rearrange', q:'Sắp xếp: King/ Temple/ Festival/ became/ a/ public/ holiday/ in/ 2007/ The/ Hung.', answer:'The Hung King Temple Festival became a public holiday in 2007.',
+        explain:`<div class="section-header">✅ Đáp án: The Hung King Temple Festival became a public holiday in 2007.</div>
+        <div class="word-box"><b>Dịch:</b> Lễ hội Đền Hùng trở thành ngày lễ công cộng vào năm 2007.</div>
+
+        <div class="section-header">🔤 Cấu Trúc Câu Đơn Giản</div>
+        <p><b>Cấu trúc:</b> S + <span class="grammar-highlight">become</span> + a/an + N + in + year</p>
+        <div class="word-box">
+          The Hung King Temple Festival = chủ ngữ<br>
+          became = động từ (quá khứ)<br>
+          a public holiday = cái gì nó trở thành<br>
+          in 2007 = thời gian
+        </div>
+
+        <p><b>Từ vựng:</b> <b>public holiday</b> = ngày lễ công cộng</p>`},
+
+        {id:44, type:'rewrite', q:'Rewrite: My sister enjoy arranging flowers. (interesting)<br><em>→ ________________________________</em>', answer:'My sister finds arranging flowers interesting.',
+        explain:`<div class="section-header">✅ Đáp án: My sister finds arranging flowers interesting.</div>
+        <div class="word-box"><b>Dịch:</b> Em gái tôi thấy cắm hoa là thú vị.</div>
+
+        <div class="section-header">🔤 Thay Đổi Cấu Trúc Động Từ</div>
+        <p><b>Cấu trúc cũ:</b> S + enjoy + V-ing</p>
+        <p><b>Cấu trúc mới:</b> S + find + V-ing + <span class="grammar-highlight">adj</span></p>
+
+        <p><b>Ví dụ:</b></p>
+        <div class="word-box">
+          • I enjoy reading. → I find reading interesting.<br>
+          • He enjoys swimming. → He finds swimming relaxing.<br>
+          • They enjoy painting. → They find painting fun.
+        </div>
+
+        <p><b>Lưu ý:</b> Sửa lỗi ngữ pháp: "enjoy" → "enjoys" (với "sister" số ít)</p>`},
+
+        {id:45, type:'rewrite', q:'Rewrite: Although he is so young, he plays football beautifully. (being)<br><em>→ Despite ________________________________</em>', answer:'Despite being so young, he plays football beautifully.',
+        explain:`<div class="section-header">✅ Đáp án: Despite being so young, he plays football beautifully.</div>
+        <div class="word-box"><b>Dịch:</b> Mặc dù còn rất trẻ, anh ấy chơi bóng đá rất đẹp.</div>
+
+        <div class="section-header">🔤 Thay Đổi Liên Từ</div>
+        <p><b>Cấu trúc cũ:</b> Although + S + V (mệnh đề)</p>
+        <p><b>Cấu trúc mới:</b> Despite + <span class="grammar-highlight">V-ing</span> (cụm giới từ)</p>
+
+        <p><b>Quy tắc:</b> Khi dùng "Despite" (giới từ), động từ phải chuyển thành V-ing</p>
+
+        <p><b>Ví dụ:</b></p>
+        <div class="word-box">
+          • Although she is tired, she works hard. → Despite being tired, she works hard.<br>
+          • Although it rains, we go out. → Despite the rain, we go out. (hoặc Despite raining)
+        </div>`}
+      ]
+    };
+
+    const READING_PASSAGES = {
+      C31: `<b>📖 Dong Xuan Market</b><br><br>Dong Xuan market is in the center of Hoan Kiem district, Hanoi. It is one of the oldest and largest <span style="background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500;">(31) __________</span> in the area. If anyone wants to explore the city, Dong Xuan market will be a great choice. It was built in the 19th century by the French. This market has three storeys and covers about 9,600 square meters. Inside the market, there are many <span style="background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500;">(32) __________</span> shops selling different clothes, footwear, drinks and even seafood. On the first floor, there is a wet market. You can buy meat from any <span style="background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500;">(33) __________</span> in the place. You may find beautiful flowers in the florist's and some vegetables in the local greengrocer's. If you are looking for clothes and presents for your friends and family, you may want to go to the second floor. <span style="background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500;">(34) __________</span> their low price, all the clothes, shoes and souvenirs in the market are of good quality. However, if you are a parent with young kids, you will love the third floor. There are a variety of colorful toys and games for children. You can also enjoy delicious street food in the <span style="background: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 500;">(35) __________</span> in Dong Xuan alley. You will have a wonderful time here.`,
+      C36: `<b>📖 What We Do At School</b><br><br><b>Linda:</b> At school, we have many activities. We study different subjects, such as maths, history and literature. We mustn't use mobiles in class, but we can use them in our free time. During our information technology lesson, we build a website for our class, it is so fun! The teachers are all helpful and cheerful. At the moment, we are preparing for the exam next Friday. We have to do many assignments at home and at school. My favorite subject is history. I'm really into reading about past events. Although it is tiring, doing homework can be very interesting.<br><br><b>Minh:</b> I think I like physical education the most. I like playing basketball with my friends. I used to play football, but it is not as exciting as playing basketball. My best friend doesn't like playing sports. He loves science, so he joins the school's science club. Last month, they competed in a robot game. During our chemistry and physics lessons, we do experiments. I don't like science subjects, I think I prefer painting pictures in art lessons because they are very relaxing. We wear uniforms on Monday every week. My uniform is beautiful, but I want to wear my casual clothes more. They make me feel comfortable. I'm a fan of T-shirts and blue jeans. My best friend loves them, too. We are going to the shopping center this afternoon to buy more clothes.`
+    };
+
+    // ===== STATE =====
+    let currentSection = null;
+    let currentIdx = 0;
+    let answered = {};
+    let scores = {};
+
+    const sectionNames = {A:'PHẦN A: PHONETICS', B:'PHẦN B: GRAMMAR & VOCABULARY', C:'PHẦN C: READING', D:'PHẦN D: WRITING'};
+    const sectionColors = {A:'#3b82f6', B:'#ef4444', C:'#22c55e', D:'#eab308'};
+
+    // ===== FUNCTIONS =====
+    function showSection(section) {
+      currentSection = section;
+      currentIdx = 0;
+      if (!scores[section]) scores[section] = 0;
+      document.getElementById('screen-menu').classList.add('hidden');
+      document.getElementById('screen-question').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+
+    function goMenu() {
+      document.getElementById('screen-question').classList.add('hidden');
+      document.getElementById('screen-menu').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function navQ(dir) {
+      const qs = QUESTIONS[currentSection];
+      const next = currentIdx + dir;
+      if (next < 0 || next >= qs.length) {
+        if (next >= qs.length) goMenu();
+        return;
+      }
+      currentIdx = next;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+
+    function tryAgain() {
+      const key = `${currentSection}_${currentIdx}`;
+      delete answered[key];
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qs = QUESTIONS[currentSection];
+      const q = qs[currentIdx];
+      const total = qs.length;
+      const key = `${currentSection}_${currentIdx}`;
+      const color = sectionColors[currentSection];
+
+      document.getElementById('q-section-label').textContent = sectionNames[currentSection];
+      document.getElementById('q-progress').textContent = `Câu ${currentIdx + 1} / ${total}`;
+      document.getElementById('q-score').textContent = `${scores[currentSection] || 0}/${total}`;
+      document.getElementById('q-bar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+      document.getElementById('q-bar').style.background = `linear-gradient(90deg, ${color}, ${lightenColor(color, 0.2)})`;
+      document.getElementById('q-number').textContent = `CÂU ${q.id}`;
+      document.getElementById('q-number').style.color = color;
+
+      document.getElementById('q-text').innerHTML = q.q;
+
+      const passageEl = document.getElementById('q-passage');
+      if (q.passage) {
+        passageEl.classList.remove('hidden');
+        passageEl.innerHTML = READING_PASSAGES[q.passage];
+      } else {
+        passageEl.classList.add('hidden');
+      }
+
+      const optContainer = document.getElementById('q-options');
+      const writingContainer = document.getElementById('q-writing');
+      const tryAgainContainer = document.getElementById('try-again-container');
+
+      if (q.type === 'rearrange' || q.type === 'rewrite') {
+        optContainer.innerHTML = '';
+        optContainer.classList.add('hidden');
+        writingContainer.classList.remove('hidden');
+        const inp = document.getElementById('w-input');
+        const checkBtn = document.getElementById('w-check');
+
+        if (answered[key]) {
+          inp.value = answered[key + '_text'] || '';
+          inp.disabled = true;
+          checkBtn.classList.add('hidden');
+          if (answered[key] === 'correct') {
+            inp.classList.add('correct');
+            inp.classList.remove('incorrect');
+          } else {
+            inp.classList.add('incorrect');
+            inp.classList.remove('correct');
+          }
+          showExplanation(q);
+          tryAgainContainer.classList.add('hidden');
+        } else {
+          inp.value = '';
+          inp.disabled = false;
+          inp.classList.remove('correct', 'incorrect');
+          checkBtn.classList.remove('hidden');
+          hideExplanation();
+          tryAgainContainer.classList.add('hidden');
+        }
+      } else {
+        writingContainer.classList.add('hidden');
+        optContainer.classList.remove('hidden');
+        optContainer.innerHTML = '';
+
+        const isAnswered = answered[key] !== undefined;
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn fade-in';
+          btn.innerHTML = `<span style="width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; background: ${isAnswered ? (i === q.ans ? '#dcfce7' : i === answered[key] ? '#fee2e2' : '#f1f5f9') : '#f1f5f9'}; color: ${isAnswered ? (i === q.ans || i === answered[key] ? 'white' : '#64748b') : '#64748b'}">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+
+          if (isAnswered) {
+            btn.classList.add('answered');
+            if (i === q.ans) btn.classList.add('correct');
+            else if (i === answered[key]) btn.classList.add('incorrect');
+          } else {
+            btn.style.cursor = 'pointer';
+            btn.onclick = () => selectAnswer(i);
+          }
+
+          optContainer.appendChild(btn);
+        });
+
+        if (isAnswered) {
+          showExplanation(q);
+          tryAgainContainer.classList.remove('hidden');
+        } else {
+          hideExplanation();
+          tryAgainContainer.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('btn-prev').style.display = currentIdx === 0 ? 'none' : 'block';
+      document.getElementById('btn-next').textContent = currentIdx === qs.length - 1 ? '🏠 Quay về Menu' : 'Tiếp theo →';
+      document.getElementById('btn-next').onclick = currentIdx === qs.length - 1 ? goMenu : () => navQ(1);
+    }
+
+    function selectAnswer(i) {
+      const qs = QUESTIONS[currentSection];
+      const q = qs[currentIdx];
+      const key = `${currentSection}_${currentIdx}`;
+
+      answered[key] = i;
+
+      if (i === q.ans) {
+        scores[currentSection] = (scores[currentSection] || 0) + 1;
+        triggerFireworks();
+        playCorrectSound();
+      } else {
+        playIncorrectSound();
+      }
+
+      renderQuestion();
+    }
+
+    function checkWriting() {
+      const qs = QUESTIONS[currentSection];
+      const q = qs[currentIdx];
+      const key = `${currentSection}_${currentIdx}`;
+      const inp = document.getElementById('w-input');
+      const userAns = inp.value.trim();
+      const correct = normalize(userAns) === normalize(q.answer);
+
+      answered[key] = correct ? 'correct' : 'incorrect';
+      answered[key + '_text'] = userAns;
+
+      if (correct) {
+        scores[currentSection] = (scores[currentSection] || 0) + 1;
+        triggerFireworks();
+        playCorrectSound();
+      } else {
+        playIncorrectSound();
+      }
+
+      renderQuestion();
+    }
+
+    function normalize(s) {
+      return s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function showExplanation(q) {
+      const el = document.getElementById('q-explain');
+      el.classList.remove('hidden');
+      document.getElementById('q-explain-content').innerHTML = q.explain;
+    }
+
+    function hideExplanation() {
+      document.getElementById('q-explain').classList.add('hidden');
+    }
+
+    function lightenColor(hex, amount) {
+      const usePound = hex[0] === '#';
+      hex = usePound ? hex.slice(1) : hex;
+      const num = parseInt(hex, 16);
+      const r = Math.min(255, (num >> 16) + (255 * amount));
+      const g = Math.min(255, ((num >> 8) & 0x00FF) + (255 * amount));
+      const b = Math.min(255, (num & 0x0000FF) + (255 * amount));
+      return (usePound ? '#' : '') + (0x1000000 + Math.round(r) * 0x10000 + Math.round(g) * 0x100 + Math.round(b)).toString(16).slice(1);
+    }
+
+    function triggerFireworks() {
+      const container = document.getElementById('fireworks-container');
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.borderRadius = '50%';
+        particle.style.pointerEvents = 'none';
+        particle.style.left = (Math.random() * 100) + '%';
+        particle.style.top = (Math.random() * 50) + '%';
+
+        const colors = ['#FFB6C1', '#87CEFA', '#FFD700', '#FF69B4', '#00CED1'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = (Math.random() * Math.PI * 2);
+        const velocity = 5 + Math.random() * 5;
+        const tx = Math.cos(angle) * velocity * 50;
+        const ty = Math.sin(angle) * velocity * 50;
+
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+        particle.style.animation = `fireworks 0.6s ease-out forwards`;
+
+        container.appendChild(particle);
+        setTimeout(() => particle.remove(), 600);
+      }
+    }
+
+    function playCorrectSound() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.value = 800;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    function playIncorrectSound() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.value = 300;
+        osc.type = 'square';
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
